@@ -1,0 +1,15 @@
+     1                                     org 0x0100
+     2                                  start:
+     3 00000000 B400                      mov ah, 0x00 ; Keyboard read
+     4 00000002 CD16                      int 0x16 ; Call the BIOS to read it
+     5                                  
+     6 00000004 3C1B                      cmp al, 0x1b ; Check if pressed key is ESC
+     7 00000006 7409                      je exit_to_command_line ; Quit to CMD if pressed key is ESC
+     8 00000008 B40E                      mov ah, 0x0e ; Load AH with code for terminal output
+     9 0000000A BB0F00                    mov bx, 0x000f ; BH is page zero, BL is color (graphic mode)
+    10 0000000D CD10                      int 0x10 ; Call the BIOS to print one letter
+    11 0000000F EBEF                      jmp start ; Jump to start again
+    12                                  
+    13                                  exit_to_command_line:
+    14 00000011 CD20                      int 0x20
+    15                                      
